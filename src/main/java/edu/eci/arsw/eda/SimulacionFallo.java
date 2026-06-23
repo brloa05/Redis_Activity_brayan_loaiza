@@ -1,19 +1,15 @@
 package edu.eci.arsw.eda;
 
 import redis.clients.jedis.Jedis;
-import redis.clients.jedis.StreamEntry;
+import redis.clients.jedis.resps.StreamEntry;
 import redis.clients.jedis.StreamEntryID;
+import redis.clients.jedis.params.XClaimParams;
 import redis.clients.jedis.params.XReadGroupParams;
 
 import java.util.List;
 import java.util.Map;
 
-/**
- * Simula la caída de un consumidor ANTES de enviar XACK.
- * Demuestra que el evento queda en estado "pendiente" (PEL - Pending Entry List)
- * y puede ser reclamado por otro consumidor.
- * Actividad sugerida del slide 10.
- */
+
 public class SimulacionFallo {
 
     private static final String CONSUMER_CAIDO = "consumidor-fraude-caido";
@@ -89,7 +85,8 @@ public class SimulacionFallo {
                     RedisConfig.STREAM,
                     RedisConfig.FRAUDE_GROUP,
                     CONSUMER_RESCATE,
-                    0,
+                    0L,
+                    new XClaimParams(),
                     idPendiente
             );
 

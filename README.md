@@ -113,6 +113,26 @@ docker exec -it redis-eda redis-cli DEL banco.transferencias
 
 ---
 
+## Evidencia de funcionamiento
+
+### Paso 1 — Inicialización del stream y grupos
+<!-- Captura de pantalla: creación de fraude-group, notif-group, auditoria-group -->
+![Paso 1 - Inicialización](docs/paso1-inicializacion.png)
+
+### Paso 2 — Publicación de eventos (XADD)
+<!-- Captura de pantalla: los 3 eventos TransferenciaCreada publicados con sus IDs -->
+![Paso 2 - XADD](docs/paso2-xadd.png)
+
+### Paso 3 — Simulación de caída antes del XACK
+<!-- Captura de pantalla: CONSUMIDOR-CAIDO lee sin ACK → XPENDING muestra 1 pendiente → XCLAIM rescata → XPENDING = 0 -->
+![Paso 3 - Simulación de fallo](docs/paso3-simulacion-fallo.png)
+
+### Paso 4 — Consumidores procesando eventos
+<!-- Captura de pantalla: fraude-group (alerta monto alto), notif-group, auditoria-group + log final -->
+![Paso 4 - Consumidores](docs/paso4-consumidores.png)
+
+---
+
 ## Conceptos clave aplicados (slide 2)
 
 | Término | Implementación |

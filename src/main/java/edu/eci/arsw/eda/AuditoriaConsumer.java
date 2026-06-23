@@ -1,7 +1,7 @@
 package edu.eci.arsw.eda;
 
 import redis.clients.jedis.Jedis;
-import redis.clients.jedis.StreamEntry;
+import redis.clients.jedis.resps.StreamEntry;
 import redis.clients.jedis.StreamEntryID;
 import redis.clients.jedis.params.XReadGroupParams;
 
@@ -9,11 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Consumidor pasivo de auditoría: guarda cada TransferenciaCreada en un log
- * interno y confirma el procesamiento con XACK.
- * Corresponde a la actividad sugerida del slide 10: agregar "auditoria-group".
- */
+
 public class AuditoriaConsumer {
 
     private static final String CONSUMER_NAME = "consumidor-auditoria-1";
